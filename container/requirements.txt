@@ -8,15 +8,23 @@ Paste==3.0.7
 PasteDeploy==2.0.1
 #pip==1.5.2
 python-novaclient==13.0.2
-flask==2.2.5
-Jinja2==3.1.4
+flask==3.1.3
+Jinja2==3.1.6
 MarkupSafe>=2.0
-itsdangerous==2.0
+itsdangerous>=2.2.0
 SQLAlchemy==1.3.24
 sqlalchemy-migrate==0.12.0
 PyMySQL==1.1.1
-eventlet==0.30.0
-requests==2.21.0
+eventlet==0.40.3
+# Floors below: newer releases with CVE fixes need Python >= 3.10
+# (requests 2.33.0, dnspython 2.8.0, sqlparse 0.6.0, msgpack 1.2.x), so each
+# floor is the highest release that still supports Python 3.9.
+requests>=2.32.5
+# Transitive dependencies, listed so their floors apply: dnspython (eventlet;
+# eventlet patches it), sqlparse (sqlalchemy-migrate), msgpack (oslo.serialization).
+dnspython>=2.7.0
+sqlparse>=0.5.5
+msgpack>=1.1.2
 nose==1.3.7
 proboscis==1.2.6
 pytz

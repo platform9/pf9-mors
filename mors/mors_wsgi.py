@@ -16,7 +16,7 @@ limitations under the License.
 from flask import Flask, request, jsonify
 from .lease_manager import LeaseManager
 from .context_util import enforce, get_context, error_handler
-from flask.json import JSONEncoder
+from flask.json.provider import DefaultJSONProvider
 from datetime import datetime
 
 DATE_FORMAT = "%Y-%m-%dT%H:%M:%SZ"
@@ -26,8 +26,15 @@ APP_NAME = "MORS"
 health_app = Flask("mors_health")
 
 
-class CustomJSONEncoder(JSONEncoder):
-    def default(self, obj):
+class CustomJSONProvider(DefaultJSONProvider):
+    """Dates as DATE_FORMAT and any iterable as a list.
+
+    Flask 2.3 removed JSONEncoder and app.json_encoder; a JSON provider is
+    the replacement.
+    """
+
+    @staticmethod
+    def default(obj):
         try:
             if isinstance(obj, datetime):
                 return obj.strftime(DATE_FORMAT)
@@ -36,12 +43,12 @@ class CustomJSONEncoder(JSONEncoder):
             pass
         else:
             return list(iterable)
-        return JSONEncoder.default(self, obj)
+        return DefaultJSONProvider.default(obj)
 
 
 app = Flask(__name__)
 app.debug = True
-app.json_encoder = CustomJSONEncoder
+app.json = CustomJSONProvider(app)
 
 lease_manager = None
 
