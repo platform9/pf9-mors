@@ -1,0 +1,9 @@
+version: 2
+updates:
+  # Python dependencies of the pf9-mors image (container/requirements.txt).
+  # No docker ecosystem: the base image is on the private Artifactory, which
+  # Dependabot cannot reach, so base digest bumps are done by hand.
+  - package-ecosystem: pip
+    directory: /container
+    schedule:
+      interval: weekly

@@ -1,4 +1,6 @@
-FROM  artifactory.platform9.horse/docker-local/pf9-py39-baseimg-alpine:stable
+# Base: PCD-12480 rebuild on Alpine 3.22, pinned by digest so every build uses
+# the same base. Bump it by hand: Dependabot cannot reach the private Artifactory.
+FROM artifactory.platform9.horse/docker-local/pf9-py39-baseimg-alpine:alpine3.22-20261216-bf0ddc5@sha256:4cba327e2762067045f56eba051a5c0a0870383ed68dd8bc8389ed18e7843652
 LABEL com.platform9.image-type=du
 ADD "https://www.random.org/cgi-bin/randbyte?nbytes=10&format=h" skipcache
 
@@ -37,7 +39,8 @@ COPY init-region .
 RUN chmod 755 init-region
 
 
-RUN pip install mors-sdist.tgz -r requirements.txt
+RUN pip install mors-sdist.tgz -r requirements.txt \
+    && pip check
 
 EXPOSE 8989
 CMD supervisord -c /etc/supervisord.conf
