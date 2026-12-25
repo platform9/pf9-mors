@@ -4,8 +4,14 @@ FROM artifactory.platform9.horse/docker-local/pf9-py39-baseimg-alpine:alpine3.22
 LABEL com.platform9.image-type=du
 ADD "https://www.random.org/cgi-bin/randbyte?nbytes=10&format=h" skipcache
 
+# The versioned packages are minimum versions for OS packages the base ships with
+# known CVEs.
 RUN apk update && \
-    apk add bash
+    apk add bash \
+     "busybox>=1.37.0-r24" \
+     "busybox-binsh>=1.37.0-r24" \
+     "sqlite-libs>=3.49.2-r2" \
+     "ssl_client>=1.37.0-r24"
 
 RUN apk add pkgconfig
 RUN apk add mariadb \
