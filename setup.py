@@ -29,8 +29,8 @@ setup(name='mors',
       install_requires=['pbr', 'pytz', 'keystoneauth1', 'oslo.i18n',
                         'oslo.serialization', 'oslo.utils',
                         'keystonemiddleware', 'Paste', 'PasteDeploy',
-                        'pip==23.3', 'python-novaclient', 'flask',
+                        'python-novaclient', 'flask',
                         'SQLAlchemy', 'sqlalchemy-migrate', 'PyMySQL',
-                        'eventlet==0.30.0', 'requests', 'nose', 'proboscis'],
+                        'eventlet>=0.40.3', 'requests', 'nose', 'proboscis'],
       scripts=['mors/pf9_mors.py', 'mors/mors_manage.py']
       )
