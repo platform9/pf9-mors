@@ -1,0 +1,17 @@
+# Accepted CVEs in the pf9-mors image.
+
+# These libraries have no fixed release for Python 3.9. Remove when the image moves off 3.9.
+CVE-2026-44431 # urllib3: fixed in 2.7.0, needs Python >= 3.10
+CVE-2026-44432 # urllib3: fixed in 2.7.0, needs Python >= 3.10
+CVE-2026-97687 # urllib3: fixed in 2.8.0, needs Python >= 3.10
+CVE-2026-97689 # urllib3: fixed in 2.8.0, needs Python >= 3.10
+CVE-2026-114605 # dnspython: fixed in 2.9.0, needs Python >= 3.11; only parses cluster DNS replies
+CVE-2026-128089 # dnspython: fixed in 2.9.2, needs Python >= 3.11; mors parses no zone files
+CVE-2026-114613 # msgpack: fixed in 1.2.3, needs Python >= 3.10; mors never loads it
+GHSA-6v7p-g79w-8964 # msgpack: fixed in 1.2.1, needs Python >= 3.10; mors never loads it
+CVE-2026-54284 # sqlparse: fixed in 0.6.0, needs Python >= 3.10; only for .sql migrations, mors has none
+CVE-2026-59893 # sqlparse: fixed in 0.6.0, needs Python >= 3.10; only for .sql migrations, mors has none
+CVE-2026-71491 # sqlparse: fixed in 0.6.0, needs Python >= 3.10; only for .sql migrations, mors has none
+
+# confd comes from the base image. Remove when the base has grpc-gateway >= 2.29.0.
+CVE-2026-37236 # grpc-gateway in confd: not affected, its HTTP server is not compiled in
